@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     id("com.android.test")
-	id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -13,12 +10,6 @@ android {
         sourceCompatibility = JAVA_VERSION
         targetCompatibility = JAVA_VERSION
     }
-
-	kotlin {
-		compilerOptions {
-			jvmTarget.set(JvmTarget.JVM_17)
-		}
-	}
 
     defaultConfig {
         minSdk = MIN_SDK_VERSION

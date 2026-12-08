@@ -33,7 +33,7 @@ import org.gradle.api.Project
 import java.io.File
 
 // Android build / SDK constants.
-const val COMPILE_SDK_VERSION = 36
+const val COMPILE_SDK_VERSION = 37
 
 /**
  * Also update:
@@ -45,12 +45,12 @@ const val MIN_SDK_VERSION = 24
 /**
  * Also update 'editor/export/android_sdk_manager.h#DEFAULT_TARGET_SDK_VERSION'.
  */
-const val TARGET_SDK_VERSION = 36
+const val TARGET_SDK_VERSION = 37
 
 /**
  * Also update 'editor/export/android_sdk_manager.cpp#ANDROID_SDK_PACKAGES[build-tools]'.
  */
-const val BUILD_TOOLS_VERSION = "36.1.0"
+const val BUILD_TOOLS_VERSION = "37.0.0"
 
 /**
  * Also update:

@@ -1,4 +1,14 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+import com.android.build.api.variant.VariantOutputConfiguration
+import org.gradle.kotlin.dsl.creating
+import org.gradle.kotlin.dsl.registering
+import java.io.File
+
+buildscript {
+	dependencies {
+		classpath(libs.kotlin.gradle.plugin)
+	}
+}
 
 // Gradle build config for Godot Engine's Android port.
 plugins {
@@ -6,7 +16,6 @@ plugins {
 	alias(libs.plugins.android.fused.library) apply false
 	alias(libs.plugins.android.library) apply false
 	alias(libs.plugins.android.asset.pack)
-    id("org.jetbrains.kotlin.android") version libs.versions.kotlinVersion
 }
 
 allprojects {
@@ -115,12 +124,6 @@ android {
         sourceCompatibility = JAVA_VERSION
         targetCompatibility = JAVA_VERSION
     }
-
-	kotlin {
-		compilerOptions {
-			jvmTarget.set(JvmTarget.JVM_17)
-		}
-	}
 
     assetPacks += listOf(":assetPackInstallTime")
 
@@ -268,13 +271,16 @@ android {
         }
     }
 
-    applicationVariants.all {
-        outputs.all {
-            val outputImpl = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            val filenameSuffix = if (flavorName == "mono") name else buildType.name
-            outputImpl.outputFileName = "android_${filenameSuffix}.apk"
-        }
-    }
+	androidComponents {
+		onVariants { variant ->
+			val filenameSuffix = if (variant.flavorName == "mono") variant.name else variant.buildType
+			val variantOutput = variant.outputs.first {
+				// We match against the variant output  of type SINGLE, which represents the output for the main APK.
+				it.outputType == VariantOutputConfiguration.OutputType.SINGLE
+			}
+			variantOutput.outputFileName.set("android_${filenameSuffix}.apk")
+		}
+	}
 }
 
 val copyAndRenameBinary by tasks.registering(Copy::class) {

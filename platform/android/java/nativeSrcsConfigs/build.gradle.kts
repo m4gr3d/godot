@@ -1,9 +1,6 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 // Non-functional android library used to provide Android Studio editor support to the project.
 plugins {
     alias(libs.plugins.android.library)
-	id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -21,12 +18,6 @@ android {
         sourceCompatibility = JAVA_VERSION
         targetCompatibility = JAVA_VERSION
     }
-
-	kotlin {
-		compilerOptions {
-			jvmTarget.set(JvmTarget.JVM_17)
-		}
-	}
 
     packaging {
         resources {

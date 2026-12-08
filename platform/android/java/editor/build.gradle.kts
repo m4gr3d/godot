@@ -1,9 +1,6 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 // Gradle build config for Godot Engine's Android port.
 plugins {
 	alias(libs.plugins.android.application)
-	id("org.jetbrains.kotlin.android")
     id("base")
 }
 
@@ -110,12 +107,6 @@ android {
         sourceCompatibility = JAVA_VERSION
         targetCompatibility = JAVA_VERSION
     }
-
-	kotlin {
-		compilerOptions {
-			jvmTarget.set(JvmTarget.JVM_17)
-		}
-	}
 
     signingConfigs {
         create("release") {
